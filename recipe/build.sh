@@ -3,6 +3,8 @@
 cp $BUILD_PREFIX/share/gnuconfig/config.* ./nspr/build/autoconf
 
 export HOST_CC=$CC_FOR_BUILD
+# Otherwise defaults to CFLAGS, which holds target flags when cross-compiling
+export HOST_CFLAGS="-O2"
 
 cd nspr
 
